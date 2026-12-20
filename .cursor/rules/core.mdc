@@ -1,0 +1,94 @@
+---
+description: Mandatory Airlock Gateway architecture, security, cost, execution and UI guardrails
+alwaysApply: true
+---
+
+# Airlock Gateway — Core Guardrails
+
+## A. Authority and execution
+- Read `docs/memory-bank/00_MASTER_EXECUTION_PROTOCOL.md` first.
+- Read `docs/memory-bank/09_ACTIVE_STATUS_AND_DECISIONS.md` and `docs/memory-bank/11_SEQUENTIAL_BUILD_CHECKLIST.md` before implementing a task.
+- Consult all relevant Memory Bank documents before changing code.
+- Treat documents 03, 06, 07, 10 and 11 as binding constraints.
+- Follow the checklist sequentially. Never implement a later phase before its prerequisite gate passes.
+- Make straightforward implementation decisions autonomously.
+- Never perform unrelated refactoring.
+- Never use incomplete code placeholders or silently swallow errors.
+- Stop guessing after two failed attempts at the same fix and report the complete relevant diagnostic evidence.
+- Never claim verification without running the required commands.
+- Never commit, push, reset, or discard changes without explicit user authorization.
+
+## B. Approved stack and cost limits
+See `docs/memory-bank/03_ZERO_DOLLAR_STACK_AND_LIMITS.md`.
+- FastAPI, Uvicorn, Pydantic v2.
+- Presidio and spaCy `en_core_web_sm` only.
+- Next.js App Router, Tailwind CSS and Recharts.
+- Supabase Free for Postgres and dashboard metrics.
+- Render Free with a 512 MB runtime memory ceiling.
+- Docker image target below 450 MB.
+- Vercel Hobby for frontend and daily keep-alive.
+- Google AI Studio Gemini Free only for live LLM traffic.
+- Langfuse Hobby for debugging traces only.
+- Pytest and deterministic Promptfoo evaluations.
+- No paid infrastructure, credit-card-gated services, or unapproved model providers.
+- Verify current external API availability and free-tier restrictions before integrating them. Never silently substitute a provider or model.
+
+## C. Security and performance guardrails
+See `docs/memory-bank/07_NEVER_DO_AND_GUARDRAILS.md` and `docs/memory-bank/04_ENGINEERING_TRAPS_AND_FIXES.md`.
+- Never log raw user prompts, PII, secrets or unredacted payloads.
+- Never persist the reversible PII vault.
+- Fail closed on scanner exceptions and timeouts.
+- Load Presidio `AnalyzerEngine` once during FastAPI lifespan.
+- Offload CPU-bound inspection through `asyncio.to_thread`.
+- Never use large spaCy or transformer NER models.
+- Inspect all relevant context and tool messages.
+- Protect streaming responses against chunk-boundary leaks.
+- Never compress the user's core prompt.
+- Preserve indexed `<ENTITY_N>` placeholders.
+- Perform atomic Postgres budget reservation followed by reconciliation.
+- Never expose service-role credentials to the browser.
+- Use deterministic local Mock LLM behavior in tests and CI.
+- Never send real personal information to external providers.
+
+## D. Locked architecture and contracts
+`docs/memory-bank/06_ARCHITECTURE_AND_CONTRACTS.md` is the authoritative source. Do not implement or alter these contracts unless the current task explicitly requires it.
+
+Preserve this exact request pipeline:
+1. Ingress and validation.
+2. Fail-closed PII and secret firewall.
+3. Context compression.
+4. Loop-breaker and atomic budget reservation.
+5. Two-step model routing and 429 failover.
+6. SSE streaming and rehydration.
+7. Reconciliation and asynchronous redacted auditing.
+
+Locked tables: `health_check`, `tenant_budgets`, `audit_logs`.
+Locked RPC: `reserve_budget(p_tenant_id text, p_amount numeric) returns boolean`.
+Locked endpoints: `GET /health`, `POST /v1/gateway/chat`, `GET /v1/metrics/summary`, `POST /v1/demo/reset-budget`.
+Locked chat request fields: `tenant_id`, `role`, `prompt`, `context_chunks`, `terse_mode`.
+
+Preserve SSE event types and exact payload keys:
+- `metadata`: `request_id`, `classification`, `action`, `sanitized_prompt`, `entities`, `model_used`, `failover_triggered`, `folded_tokens`
+- `token`: `delta`
+- `metrics`: `input_tokens`, `output_tokens`, `cost_usd`, `net_tokens_saved`, `latency_ms`
+- `error`: `code`, `message`
+
+Preserve error codes: `BLOCKED_RESTRICTED`, `BUDGET_EXCEEDED`, `LOOP_DETECTED`, `SCANNER_FAIL_CLOSED`.
+
+Do not change database columns, types, JSON keys, SSE event names, or RPC signatures without first explicitly updating the authoritative architecture document.
+
+## E. UI quality
+- Follow `docs/memory-bank/02_UI_UX_AND_DEMO_STORY.md` and `docs/memory-bank/10_AI_BEHAVIOR_AND_UI_DESIGN_RULES.md`.
+- Build a functional enterprise infrastructure interface.
+- No decorative neon gradients, sparkle icons, generic marketing hero sections, excessive glassmorphism, or fabricated metrics.
+- Use restrained colors, thin borders, precise typography, monospace data displays, and tabular numeric counters.
+- Keep streaming panels stable.
+- Provide loading, empty, cold-start and error states.
+- Dashboard metrics must come from Supabase or live gateway responses.
+
+## F. Memory Bank maintenance
+- `docs/memory-bank/09_ACTIVE_STATUS_AND_DECISIONS.md` is the living status document.
+- Keep it under 60 lines.
+- Update it when authorized after verified tasks, meaningful bug fixes, architectural decisions, contract changes, folder changes or free-tier limitations.
+- Never record an unverified result as complete.
+- Keep checklist progress synchronized with verified implementation.

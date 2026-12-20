@@ -1,0 +1,13 @@
+# Airlock Gateway — Cursor compatibility rules
+
+Primary execution instructions live in `.cursor/rules/core.mdc`.
+The Memory Bank contains the authoritative project specifications.
+
+Read these files before implementing work:
+- docs/memory-bank/00_MASTER_EXECUTION_PROTOCOL.md
+- docs/memory-bank/03_ZERO_DOLLAR_STACK_AND_LIMITS.md
+- docs/memory-bank/06_ARCHITECTURE_AND_CONTRACTS.md
+- docs/memory-bank/07_NEVER_DO_AND_GUARDRAILS.md
+- docs/memory-bank/09_ACTIVE_STATUS_AND_DECISIONS.md
+- docs/memory-bank/10_AI_BEHAVIOR_AND_UI_DESIGN_RULES.md
+- docs/memory-bank/11_SEQUENTIAL_BUILD_CHECKLIST.md
