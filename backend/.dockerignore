@@ -1,0 +1,37 @@
+# Allow only the files required to build the backend image.
+*
+!Dockerfile
+!requirements.txt
+!app/
+!app/**
+
+# Nested secrets, environments, caches, tests and credentials.
+**/.env
+**/.env.*
+**/.venv/
+**/venv/
+**/env/
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/.git
+**/.git/**
+**/.gitignore
+**/.idea/
+**/.vscode/
+**/.cursor/
+**/.cache/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/tests/
+**/*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/id_rsa
+**/id_rsa.pub
+**/credentials.json
+**/secrets.json
+**/.secrets
