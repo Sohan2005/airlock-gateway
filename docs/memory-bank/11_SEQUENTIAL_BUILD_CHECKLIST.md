@@ -11,11 +11,11 @@
 
 ## Phase 1: Repository Scaffold & Guardrails
 **Depends on:** Nothing (Start here).
-- [ ] Initialize monorepo folder structure matching `06_ARCHITECTURE_AND_CONTRACTS.md` (`/backend`, `/frontend`, `/docs/memory-bank`, `/evals`).
-- [ ] Commit all Memory Bank files (`01` through `11`) into `/docs/memory-bank/`.
-- [ ] Create root `.cursorrules` referencing `06`, `07`, `10`, and `11`.
-- [ ] Create `/backend/requirements.txt` (FastAPI, Uvicorn, Pydantic v2, Presidio, spaCy, `en_core_web_sm`, Supabase, Langfuse, Pytest, httpx) and `/backend/Dockerfile` (slim Python image < 450 MB).
-- [ ] Create `.gitignore` and `.env.example` files for both `/backend` and `/frontend`.
+- [x] Initialize monorepo folder structure matching `06_ARCHITECTURE_AND_CONTRACTS.md` (`/backend`, `/frontend`, `/docs/memory-bank`, `/evals`).
+- [x] Commit all Memory Bank files (`01` through `11`) into `/docs/memory-bank/`.
+- [x] Create root `.cursorrules` referencing `06`, `07`, `10`, and `11`.
+- [x] Create `/backend/requirements.txt` (FastAPI, Uvicorn, Pydantic v2, Presidio, spaCy, `en_core_web_sm`, Supabase, Langfuse, Pytest, httpx) and `/backend/Dockerfile` (slim Python image < 450 MB).
+- [x] Create `.gitignore` and `.env.example` files for both `/backend` and `/frontend`.
 
 **Verification Gate 1:**
 * Folder tree matches `06_ARCHITECTURE_AND_CONTRACTS.md` 1:1.
